@@ -1,0 +1,146 @@
+/* client/src/App.css */
+
+/* --- ALAP BEÁLLÍTÁSOK --- */
+:root {
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  line-height: 1.5;
+  font-weight: 400;
+  color-scheme: light dark; 
+  color: rgba(255, 255, 255, 0.87);
+  background-color: #242424; 
+}
+
+body, html {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  height: 100%;
+}
+
+#root {
+  width: 100%;
+  min-height: 100vh;
+  display: block;
+}
+
+/* --- MENÜSOR (NAVBAR) --- */
+.navbar {
+  background-color: #1a1a1a;
+  padding: 0 2rem;
+  height: 60px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  position: fixed;
+  top: 0; left: 0; right: 0;
+  z-index: 1000;
+  border-bottom: 1px solid #333;
+  box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+  box-sizing: border-box;
+}
+
+.nav-brand {
+  font-size: 1.4rem;
+  font-weight: bold;
+  color: #fff;
+  text-decoration: none;
+}
+
+.nav-links {
+  display: flex;
+  gap: 20px;
+  align-items: center;
+}
+
+.nav-links a {
+  color: #ccc;
+  text-decoration: none;
+  font-size: 1rem;
+  transition: color 0.3s;
+}
+.nav-links a:hover { color: #fff; }
+
+/* --- KÖZÉPRE IGAZÍTÁS --- */
+.center-screen {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+  width: 100%;
+  padding-top: 60px;
+  box-sizing: border-box;
+  text-align: center;
+}
+
+/* --- TÁBLA NÉZET --- */
+.container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 90px 20px 20px 20px;
+  text-align: center;
+}
+
+/* --- ELEMEK --- */
+.input-group { margin: 20px auto; display: flex; justify-content: center; gap: 10px; width: 100%; max-width: 500px; }
+input { padding: 10px; border-radius: 4px; border: 1px solid #555; background-color: #333; color: #fff; width: 100%; box-sizing: border-box; }
+button { padding: 10px 20px; cursor: pointer; border-radius: 4px; border: none; font-weight: bold; transition: opacity 0.3s; }
+button:hover { opacity: 0.9; }
+
+.btn-primary { background-color: #007bff; color: white; }
+.btn-success { background-color: #28a745; color: white; }
+.btn-danger { background-color: #dc3545; color: white; }
+.btn-secondary { background-color: #6c757d; color: white; }
+
+.auth-form {
+  background-color: #333;
+  padding: 30px;
+  border-radius: 10px;
+  box-shadow: 0 4px 15px rgba(0,0,0,0.5);
+  width: 90%; /* Mobilon ne legyen túl széles */
+  max-width: 400px;
+  border: 1px solid #444;
+}
+
+/* --- KANBAN TÁBLA & KÁRTYÁK --- */
+.board { 
+  display: flex; 
+  justify-content: space-between; 
+  gap: 20px; 
+  margin-top: 30px; 
+}
+
+.column { 
+  background-color: #ebecf0; 
+  padding: 15px; 
+  border-radius: 8px; 
+  width: 32%; /* Asztali nézet: 3 oszlop egymás mellett */
+  min-height: 400px; 
+  text-align: left; 
+  color: #333; 
+}
+
+.column h2 { color: #172b4d; border-bottom: 2px solid #dfe1e6; padding-bottom: 10px; font-size: 1rem; text-transform: uppercase; }
+.card { background: white; padding: 15px; margin-bottom: 10px; border-radius: 4px; box-shadow: 0 1px 2px rgba(0,0,0,0.2); color: #333; }
+.card-actions { display: flex; justify-content: space-between; margin-top: 10px; }
+button.move-btn { background: #007bff; color: white; border: none; padding: 5px 10px; cursor: pointer; border-radius: 3px;}
+button.delete-btn { background: #dc3545; color: white; border: none; padding: 5px 10px; cursor: pointer; border-radius: 3px;}
+
+/* --- MOBIL NÉZET (RESPONSIVE) --- */
+/* Ha a képernyő szélessége kisebb mint 768px (pl. telefon) */
+@media (max-width: 768px) {
+  .board {
+    flex-direction: column; /* Egymás alá rendezzük az oszlopokat */
+  }
+  .column {
+    width: 100%; /* Teljes szélesség */
+    min-height: auto; /* Magasság dinamikus */
+    box-sizing: border-box;
+  }
+  .navbar {
+    padding: 0 1rem;
+  }
+  .nav-links a {
+    font-size: 0.9rem; /* Kisebb betűk a menüben */
+  }
+}
